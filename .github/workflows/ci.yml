@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php:
+          - "8.1"
+          - "8.2"
+          - "8.3"
+          - "8.4"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: json, zlib
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate Composer
+        run: composer validate --strict
+
+      - name: Resolve dependencies for current PHP
+        run: >
+          composer update
+          --prefer-dist
+          --no-interaction
+          --no-progress
+
+      - name: Strict PSR-4
+        run: composer dump-autoload --optimize --strict-psr
+
+      - name: PHP lint
+        run: composer lint
+
+      - name: Unit tests
+        run: composer test
+
+      - name: PHPStan
+        run: composer analyse
+
+      - name: Platform requirements
+        run: composer check-platform-reqs

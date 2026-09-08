@@ -1,20 +1,66 @@
 {
   "name": "laybot/ai-sdk",
-  "description": "LayBot LingTeach AI PHP SDK",
-  "version": "1.2.0",
-  "license": "Apache-2.0",
+  "description": "Provider-independent AI and speech SDK for PHP/Webman",
   "type": "library",
-  "authors": [{ "name": "LayBot", "email": "larry@laybot.cn" }],
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai",
+    "llm",
+    "openai",
+    "deepseek",
+    "doubao",
+    "ark",
+    "qwen",
+    "xai",
+    "groq",
+    "laybot",
+    "webman"
+  ],
   "require": {
     "php": ">=8.1",
-    "guzzlehttp/guzzle": "^7.8",
-    "psr/http-message": "^1.0 || ^2.0",
-    "workerman/workerman": "^4.1 || ^5.0",
-    "psr/log": "^1|^2|^3",
-    "ext-curl": "*"
+    "ext-json": "*",
+    "ext-zlib": "*",
+    "laybot/request-sdk": "^2.0.6",
+    "psr/log": "^3.0"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5 || ^11.0",
+    "vlucas/phpdotenv": "^5.6"
   },
   "autoload": {
-    "psr-4": { "LayBot\\": "src/LayBot/" },
-    "files": ["src/LayBot/helpers.php"]
+    "psr-4": {
+      "LayBot\\Ai\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "LayBot\\Ai\\Tests\\": "tests/"
+    }
+  },
+  "authors": [
+    {
+      "name": "LayBot",
+      "email": "larry@laybot.cn"
+    }
+  ],
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  },
+  "scripts": {
+    "qa:validate": "composer validate --strict",
+    "lint": "php tools/lint.php",
+    "test": "phpunit --configuration phpunit.xml.dist --testsuite unit --colors=always",
+    "test:integration:xiaoyi": "phpunit --configuration phpunit.xml.dist --testsuite integration-xiaoyi --colors=always --display-skipped",
+    "test:integration": "phpunit --configuration phpunit.xml.dist --testsuite integration --colors=always --display-skipped",
+    "analyse": "phpstan analyse --configuration phpstan.neon.dist --memory-limit=1G",
+    "test:all": [
+      "@qa:validate",
+      "@lint",
+      "@test",
+      "@analyse"
+    ]
   }
 }

@@ -1,4 +1,31 @@
-/.idea
-.idea/*
-/vendor
-composer.lock
+# Test runtime output
+tests/
+tools/
+
+vendor/
+
+/.phpunit.cache/
+/.phpstan.cache/
+
+*.part
+*.pid
+*.pid.lock
+*.status
+*.log
+*.stdout.log
+
+/.idea/
+/.vscode/
+
+.DS_Store
+Thumbs.db
+
+
+# Local secrets
+phpunit.xml
+phpstan.neon.dist
+phpunit.xml.dist
+
+.env
+.env.*
+.env.example

@@ -1,0 +1,20 @@
+parameters:
+    level: 6
+
+    paths:
+        - src
+        - tests/Unit
+
+    tmpDir: .phpstan.cache
+
+    treatPhpDocTypesAsCertain: false
+
+    reportUnmatchedIgnoredErrors: true
+
+    excludePaths:
+        analyse:
+            - tests/Integration/*
+
+    ignoreErrors:
+        -
+            identifier: missingType.iterableValue
